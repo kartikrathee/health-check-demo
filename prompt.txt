@@ -1,0 +1,54 @@
+__Create a single-file Spring Boot application that implements a custom database health indicator for Spring Boot Actuator. Requirements:__
+
+__Technical Specifications:__
+
+- Java 17
+- Maven build tool
+- H2 in-memory database
+- Single Java file containing all components
+- Spring Boot Actuator integration
+
+__Implementation Requirements:__
+
+1. __Single Java File (HealthCheckApplication.java)__ containing:
+
+   - Main Spring Boot application class with `@SpringBootApplication`
+   - Custom health indicator as inner class implementing `HealthIndicator` interface
+   - Database health check using `SELECT 1` validation query
+   - Proper error handling for database connectivity issues
+
+2. __Health Indicator Functionality:__
+
+   - Component name: "db"
+   - Execute lightweight `SELECT 1` query for validation
+   - Return `Health.up()` with database metadata when query succeeds
+   - Return `Health.down()` with error details when query fails
+   - Include response time and database information in health details
+
+3. __Maven Configuration (pom.xml):__
+
+   - Spring Boot parent
+   - Dependencies: spring-boot-starter-web, spring-boot-starter-actuator, spring-boot-starter-data-jdbc, h2
+   - Java 17 configuration
+
+4. __Application Configuration (application.yml):__
+
+   - Enable actuator health endpoint
+   - Configure H2 database connection
+   - Expose health endpoint details
+   - Set appropriate logging levels
+
+__Expected Behavior:__
+
+- `/actuator/health` endpoint shows overall health including "db" component
+- `/actuator/health/db` endpoint shows detailed database health status
+- Health status shows "UP" when database is accessible, "DOWN" when not
+- Include meaningful error messages and database connection details
+
+__Output Format:__ Provide three files:
+
+1. `HealthCheckApplication.java` - Single file with all components (~100-150 lines)
+2. `pom.xml` - Maven configuration
+3. `application.yml` - Application properties
+
+The solution should be runnable with `mvn spring-boot:run` and testable via actuator endpoints.

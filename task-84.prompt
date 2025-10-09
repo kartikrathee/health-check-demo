@@ -1,0 +1,5 @@
+Database connection health indicator
+
+Description: Implement a custom health indicator for Spring Boot Actuator. The indicator should check the health of the database by executing a simple, fast validation query (e.g., SELECT 1). It should contribute a "DB" status to the main /actuator/health endpoint, showing "UP" if the query succeeds and "DOWN" if it fails.
+
+Skills Tested: Spring Boot Actuator, health check patterns, and custom metrics implementation.

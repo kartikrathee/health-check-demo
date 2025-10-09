@@ -1,0 +1,53 @@
+# Test Configuration for HealthCheckApplication
+spring:
+  application:
+    name: health-check-demo-test
+
+  # H2 Test Database Configuration
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # H2 Console for debugging tests
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # JPA Test Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+# Test Server Configuration
+server:
+  port: 0 # Random port for tests
+
+# Actuator Test Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+  health:
+    defaults:
+      enabled: true
+
+# Test Logging Configuration
+logging:
+  level:
+    com.example: DEBUG
+    org.springframework.boot.actuate: DEBUG
+    org.springframework.jdbc: WARN
+    org.springframework.test: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [TEST] - %msg%n"
